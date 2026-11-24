@@ -1,0 +1,57 @@
+name: Release
+
+# Releases the dependency updates merged into main since the last release. Which
+# release levels may run is switched per level with the repository variables
+# AUTO_RELEASE_PATCH, AUTO_RELEASE_MINOR and AUTO_RELEASE_MAJOR ("true" = on).
+# Only users with the admin role on this repository may start it.
+# See CONTRIBUTING.md, section "Automated releases".
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Prepare the release but push nothing
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check who started the release
+        env:
+          ACTOR: ${{ github.triggering_actor }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          role=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$ACTOR/permission" --jq .role_name) || role=none
+          if [ "$role" != admin ]; then
+            echo "::error::$ACTOR has the role '$role' on this repository; only admins may start a release"
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          # The release step pushes the release branch and the tag with these credentials
+          persist-credentials: true
+
+      - name: Configure git
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+      - name: Release
+        run: .github/scripts/auto-release.sh
+        env:
+          RELEASE_PATCH: ${{ vars.AUTO_RELEASE_PATCH }}
+          RELEASE_MINOR: ${{ vars.AUTO_RELEASE_MINOR }}
+          RELEASE_MAJOR: ${{ vars.AUTO_RELEASE_MAJOR }}
+          DRY_RUN: ${{ inputs.dry_run }}
