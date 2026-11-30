@@ -1,7 +1,25 @@
 # Changelog
 
 
-## [Unreleased]
+## [2.1.0] - 2026-11-30
+
+### Changed
+
+- update `slevomat/coding-standard` to `~8.32.0` and `symplify/easy-coding-standard`
+  to `~13.3.25` — running the whatwedo standard can report additional findings on code
+  that passed under 2.0.1
+
+
+## [2.0.1] - 2026-11-23
+
+### Changed
+
+- update `slevomat/coding-standard` to `~8.31.3` and `symplify/easy-coding-standard`
+  to `~13.3.23` — running the whatwedo standard can report additional findings on code
+  that passed under 2.0.0
+
+
+## [2.0.0] - 2026-11-16
 
 ### Added
 
