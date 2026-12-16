@@ -14,7 +14,7 @@
         "php": ">=8.2",
         "kubawerlos/php-cs-fixer-custom-fixers": "~3.37.6",
         "slevomat/coding-standard": "~8.32.0",
-        "symplify/easy-coding-standard": "~13.3.25"
+        "symplify/easy-coding-standard": "~13.3.26"
     },
     "autoload": {
         "psr-4": {
